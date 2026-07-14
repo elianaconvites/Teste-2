@@ -1,0 +1,452 @@
+/* ============================================================
+   style.css – Event Photo Capture App
+   Mobile-first, responsive design
+   ============================================================ */
+
+/* ---- Reset & base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0f0f0f;
+  color: #f0f0f0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Header ---- */
+header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 1rem 1.25rem;
+  text-align: center;
+  border-bottom: 2px solid #e94560;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+header p#event-subtitle {
+  font-size: 0.85rem;
+  color: #a0a0b0;
+  margin-top: 0.2rem;
+}
+
+/* ---- Main layout ---- */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem;
+  gap: 1.5rem;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---- Camera section ---- */
+#camera-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Wrapper keeps video and moldura stacked.
+   3:4 portrait ratio matches typical mobile camera output and
+   ensures the PNG moldura overlay aligns correctly. */
+#camera-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 3 / 4;
+  background: #111;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+#video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(-1); /* mirror front camera */
+}
+
+#moldura-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  /* shown only when src is set */
+  display: none;
+}
+
+#moldura-overlay.visible {
+  display: block;
+}
+
+/* CSS fallback frame (when no PNG moldura is defined) */
+#camera-wrapper.default-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 10px solid rgba(233, 69, 96, 0.7);
+  border-radius: 1rem;
+  pointer-events: none;
+}
+
+/* Countdown overlay */
+#countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(0,0,0,0.8);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#countdown.show {
+  opacity: 1;
+}
+
+/* Flash effect */
+#flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 11;
+  transition: opacity 0.05s;
+}
+
+#flash.active {
+  opacity: 1;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, opacity 0.12s;
+  user-select: none;
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-capture {
+  background: linear-gradient(135deg, #e94560, #c9305e);
+  color: #fff;
+  font-size: 1.1rem;
+  padding: 0.85rem 2.5rem;
+  box-shadow: 0 4px 20px rgba(233, 69, 96, 0.45);
+  width: 100%;
+  max-width: 280px;
+}
+
+.btn-capture:hover:not(:disabled) {
+  box-shadow: 0 6px 28px rgba(233, 69, 96, 0.65);
+  transform: translateY(-1px);
+}
+
+.btn-gallery {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f0f0f0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  width: 100%;
+  max-width: 280px;
+}
+
+.btn-gallery:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ---- Status / toast ---- */
+#status {
+  font-size: 0.9rem;
+  color: #a0a0b0;
+  min-height: 1.4em;
+  text-align: center;
+}
+
+#status.success { color: #4caf93; }
+#status.error   { color: #e94560; }
+#status.info    { color: #90caf9; }
+
+/* ---- Preview section ---- */
+#preview-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  display: none; /* shown after capture */
+}
+
+#preview-section.visible {
+  display: flex;
+}
+
+#preview-canvas {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.preview-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-send {
+  background: linear-gradient(135deg, #4caf93, #2e8b6e);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(76, 175, 147, 0.4);
+}
+
+.btn-retake {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f0f0f0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* ---- Gallery section ---- */
+#gallery-section {
+  width: 100%;
+  display: none; /* toggled by button */
+}
+
+#gallery-section.visible {
+  display: block;
+}
+
+#gallery-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+#gallery-section h2 span#photo-count {
+  background: #e94560;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 1rem;
+  font-weight: 700;
+}
+
+#gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+@media (min-width: 400px) {
+  #gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.gallery-item {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: #1e1e1e;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.gallery-item:hover {
+  transform: scale(1.03);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item .dl-btn {
+  position: absolute;
+  bottom: 0.35rem;
+  right: 0.35rem;
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.gallery-item:hover .dl-btn,
+.gallery-item:focus-within .dl-btn {
+  opacity: 1;
+}
+
+/* always visible on touch devices */
+@media (hover: none) {
+  .gallery-item .dl-btn {
+    opacity: 1;
+  }
+}
+
+/* ---- Lightbox ---- */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+#lightbox.open {
+  display: flex;
+}
+
+#lightbox img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+}
+
+#lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255,255,255,0.12);
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#lightbox-download {
+  background: linear-gradient(135deg, #e94560, #c9305e);
+  color: #fff;
+}
+
+/* ---- No-camera / error screen ---- */
+#no-camera {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+#no-camera.visible {
+  display: flex;
+}
+
+#no-camera .icon { font-size: 3rem; }
+#no-camera h2 { font-size: 1.3rem; color: #e94560; }
+#no-camera p  { color: #a0a0b0; font-size: 0.9rem; }
+
+/* ---- Loading spinner ---- */
+.spinner {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Footer ---- */
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.75rem;
+  color: #444;
+}
+
+/* ---- Gallery empty message ---- */
+.gallery-empty {
+  color: #a0a0b0;
+  font-size: 0.9rem;
+  grid-column: 1 / -1;
+  padding: 0.5rem 0;
+}
+
+/* ---- Utility ---- */
+.hidden { display: none !important; }
