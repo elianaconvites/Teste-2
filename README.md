@@ -90,6 +90,13 @@ You can host these four static files on any hosting platform:
 | **GitHub Pages** | Push to `gh-pages` branch |
 | **Vercel / Netlify** | Drag-and-drop the folder |
 
+This repository already includes static-hosting configs for the most common options:
+
+- `firebase.json` → rewrite `/foto/**` to `index.html`
+- `netlify.toml` → Netlify redirect for `/foto/*`
+- `vercel.json` → Vercel rewrite for `/foto/*`
+- `404.html` → GitHub Pages fallback redirect for direct event links
+
 ---
 
 ## 🔗 URL Structure
@@ -107,6 +114,8 @@ https://yourdomain.com/foto/<eventId>
 The `<eventId>` in the URL is used to:
 - Look up the correct moldura in `config.js → eventFrames`
 - Store / read photos in Firebase at `eventos/<eventId>/fotos`
+
+If your host serves static files directly, make sure `/foto/<eventId>` rewrites to `index.html` (or uses the included fallback files/configs above), otherwise opening an event link directly may return 404.
 
 ---
 

@@ -75,10 +75,18 @@ const App = (() => {
   /* ------------------------------------------------------------------ */
   function init() {
     // Read event ID from URL: /foto/<eventId>
-    const parts = window.location.pathname.split('/').filter(Boolean);
+    // Also supports redirects from static hosts like GitHub Pages via ?redirectPath=...
+    const url = new URL(window.location.href);
+    const redirectedPath = url.searchParams.get('redirectPath');
+    const effectivePath = (redirectedPath || window.location.pathname).split('?')[0].split('#')[0];
+    const parts = effectivePath.split('/').filter(Boolean);
     // Support both /foto/<id> and bare /<id>
     const fotoIdx = parts.indexOf('foto');
     eventId = fotoIdx !== -1 ? parts[fotoIdx + 1] : parts[parts.length - 1];
+
+    if (redirectedPath && window.history.replaceState) {
+      window.history.replaceState({}, document.title, redirectedPath);
+    }
 
     if (!eventId) {
       eventId = 'evento-demo';

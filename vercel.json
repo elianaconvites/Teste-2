@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/foto/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

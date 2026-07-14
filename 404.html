@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecionando…</title>
+</head>
+<body>
+  <script>
+    (function redirectToApp() {
+      var path = window.location.pathname;
+      var parts = path.split('/').filter(Boolean);
+      var fotoIdx = parts.indexOf('foto');
+      var basePath = '/';
+
+      if (fotoIdx > 0) {
+        basePath = '/' + parts.slice(0, fotoIdx).join('/') + '/';
+      }
+
+      var target = window.location.origin
+        + basePath
+        + '?redirectPath='
+        + encodeURIComponent(path + window.location.search + window.location.hash);
+
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>
