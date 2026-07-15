@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0f0f0f" />
+  <title>📷 Fotos do Evento</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <h1>📷 <span id="event-name">Fotos do Evento</span></h1>
+    <p id="event-subtitle">Tire sua foto e veja a galeria!</p>
+  </header>
+
+  <!-- ===== Main content ===== -->
+  <main>
+
+    <!-- No-camera error -->
+    <div id="no-camera">
+      <div class="icon">📵</div>
+      <h2>Câmera não disponível</h2>
+      <p>Por favor, permita o acesso à câmera ou abra esta página em um dispositivo com câmera.</p>
+      <button class="btn btn-capture" onclick="App.startCamera()">Tentar novamente</button>
+    </div>
+
+    <!-- Camera section -->
+    <section id="camera-section">
+      <div id="camera-wrapper">
+        <video id="video" autoplay playsinline muted></video>
+        <!-- Transparent PNG moldura overlay (set via JS) -->
+        <img id="moldura-overlay" alt="" aria-hidden="true" />
+        <!-- Countdown display -->
+        <div id="countdown" aria-live="assertive"></div>
+        <!-- Flash effect -->
+        <div id="flash"></div>
+      </div>
+
+      <p id="status"></p>
+
+      <button id="capture-btn" class="btn btn-capture" onclick="App.capturePhoto()">
+        📸 Tirar Foto
+      </button>
+
+      <button id="gallery-toggle-btn" class="btn btn-gallery" onclick="App.toggleGallery()">
+        🖼️ Ver Galeria (<span id="photo-count-btn">0</span>)
+      </button>
+    </section>
+
+    <!-- Preview / confirm section (shown after capture) -->
+    <section id="preview-section">
+      <canvas id="preview-canvas"></canvas>
+      <div class="preview-actions">
+        <button class="btn btn-send" onclick="App.sendPhoto()">
+          ✅ Enviar Foto
+        </button>
+        <button class="btn btn-retake" onclick="App.retake()">
+          🔄 Tirar Novamente
+        </button>
+      </div>
+    </section>
+
+    <!-- Gallery section -->
+    <section id="gallery-section">
+      <h2>
+        🖼️ Galeria
+        <span id="photo-count">0</span>
+      </h2>
+      <div id="gallery-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== Lightbox ===== -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto em destaque">
+    <button id="lightbox-close" onclick="App.closeLightbox()" aria-label="Fechar">✕</button>
+    <img id="lightbox-img" src="" alt="Foto em destaque" />
+    <a id="lightbox-download" class="btn btn-send" download>⬇️ Baixar Foto</a>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    &copy; <span id="year"></span> Fotos do Evento
+  </footer>
+
+  <!-- ===== Scripts ===== -->
+  <!-- Firebase SDK (v9 compat mode – works without a bundler) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <!-- App config -->
+  <script src="config.js"></script>
+
+  <!-- App logic -->
+  <script src="app.js"></script>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
