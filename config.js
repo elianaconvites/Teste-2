@@ -26,6 +26,7 @@ const eventFrames = {
   // "casamento-2025": "https://firebasestorage.googleapis.com/v0/b/YOUR_PROJECT_ID.appspot.com/o/molduras%2Fcasamento-2025.png?alt=media",
   // "festa-joao":     "https://firebasestorage.googleapis.com/v0/b/YOUR_PROJECT_ID.appspot.com/o/molduras%2Ffesta-joao.png?alt=media",
   // Add more events here ...
+  "aniversario-joao": "https://firebasestorage.googleapis.com/v0/b/eventos-fotos-9c74e.firebasestorage.app/o/Moldura%2FC%C3%B3pia%20de%20FILTROS%20%20I.A%20DM%20CONVITES%20(3).png?alt=media&token=426165d6-709d-438b-8146-3aa173569720",
 
   // Fallback demo frame (a built-in CSS border) – used when no PNG is defined for an event.
   default: null,
