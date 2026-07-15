@@ -4,13 +4,13 @@
 // https://console.firebase.google.com/ → Your project → Project settings → Your apps → SDK setup and configuration
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyCZBfc36MzmypxXr6aW6oKB-Cd6Kel8DLA",
+  authDomain: "eventos-fotos-9c74e.firebaseapp.com",
+  databaseURL: "https://eventos-fotos-9c74e-default-rtdb.firebaseio.com",
+  projectId: "eventos-fotos-9c74e",
+  storageBucket: "eventos-fotos-9c74e.firebasestorage.app",
+  messagingSenderId: "66052190399",
+  appId: "1:66052190399:web:e6e1127c7e778b404bd60a",
 };
 
 // Moldura (frame) configuration per event.
